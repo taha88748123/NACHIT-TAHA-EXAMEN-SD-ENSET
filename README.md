@@ -227,10 +227,22 @@ Les tests couvrent les validateurs, les agrégats (Axon `AggregateTestFixture`) 
 
 ## Sécurité
 
-Solution proposée : OAuth2/OIDC avec Keycloak, JWT validé à la passerelle, RBAC par scopes
-(`beneficiaries:read/write`, `transfers:read/write`, `chat:use`), mTLS entre services, secrets gérés
-par Vault, rate limiting, validation des entrées et audit via l'Event Store. Voir le rapport pour la
-matrice menaces / contre-mesures.
+Deux profils sont disponibles :
+
+- **défaut** : passerelle permissive pour le POC et les tests locaux ;
+- **secure** : validation JWT (Keycloak), contrôle d'accès par scopes
+  (`beneficiaries:read/write`, `transfers:read/write`, `chat:use`), mTLS entre services, secrets
+  gérés par Vault, rate limiting, validation des entrées et audit via l'Event Store.
+
+```bash
+# Démarrer Keycloak avec le realm d'ENSET Banking
+docker compose --profile secure up -d keycloak
+
+# Activer le profil sécurisé sur la passerelle
+SPRING_PROFILES_ACTIVE=secure java -jar gateway-service/target/gateway-service-1.0.0.jar
+```
+
+Voir le rapport pour la matrice menaces / contre-mesures.
 
 ## Rapport
 
