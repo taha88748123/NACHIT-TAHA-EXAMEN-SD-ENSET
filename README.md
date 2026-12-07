@@ -253,5 +253,5 @@ Voir le rapport pour la matrice menaces / contre-mesures.
 
 ## Auteur
 
-**NACHIT Taha** — Examen final Systèmes Distribués Agentiques — ENSET 2025/2026.
+**NACHIT Taha** — Examen final Systèmes Distribués Agentiques — ENSET 2026/2027.
 Encadré par **Pr. Mohammed YOUSSFI**.
