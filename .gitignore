@@ -49,3 +49,7 @@ docs/rapport/*.xdv
 *.h2.db
 *.trace.db
 axon-server-data/
+
+# --- Diagrammes : SVG intermediaires (les sources .mmd et PNG sont versionnes) ---
+docs/diagrams/*.svg
+
