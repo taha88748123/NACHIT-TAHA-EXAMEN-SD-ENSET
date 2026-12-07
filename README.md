@@ -198,7 +198,7 @@ mvn clean test
 | Module | Tests | Échecs |
 |---|---|---|
 | `beneficiary-service` | 16 | 0 |
-| `transfer-service` | 19 | 0 |
+| `transfer-service` | 20 | 0 |
 | `chatbot-service` | 10 | 0 |
 | **Total** | **46** | **0** |
 
@@ -209,13 +209,11 @@ Les tests couvrent les validateurs, les agrégats (Axon `AggregateTestFixture`) 
 
 | Interface | Capture |
 |---|---|
-| Bénéficiaires | ![Bénéficiaires](docs/screenshots/ui-beneficiaries.png) |
-| Virements | ![Virements](docs/screenshots/ui-transfers.png) |
-| Assistant MCP | ![Assistant](docs/screenshots/ui-chatbot.png) |
-| Validation RIB | ![Validation](docs/screenshots/ui-validation-rib.png) |
-| Event Sourcing | ![Historique](docs/screenshots/ui-event-history.png) |
-| Eureka | ![Eureka](docs/screenshots/eureka-dashboard.png) |
-| Tests | ![Tests](docs/screenshots/tests-beneficiary-summary.png) |
+| Bénéficiaires | ![Bénéficiaires](rapport/screenshots/ui-beneficiaries.png) |
+| Virements | ![Virements](rapport/screenshots/ui-transfers.png) |
+| Assistant MCP | ![Assistant](rapport/screenshots/ui-chatbot.png) |
+| Eureka | ![Eureka](rapport/screenshots/eureka-dashboard.png) |
+| Tests | ![Tests](rapport/screenshots/tests-beneficiary-summary.png) |
 
 ## DevOps
 
@@ -246,10 +244,10 @@ Voir le rapport pour la matrice menaces / contre-mesures.
 
 ## Rapport
 
-- Source LaTeX : [`docs/rapport/rapport.tex`](docs/rapport/rapport.tex)
-- PDF : [`docs/rapport/rapport.pdf`](docs/rapport/rapport.pdf)
-- Diagrammes Mermaid : [`docs/diagrams/`](docs/diagrams/)
-- Sujet et page de garde : [`docs/sujet/`](docs/sujet/)
+- Source LaTeX : [`rapport/rapport.tex`](rapport/rapport.tex)
+- PDF : [`rapport/rapport.pdf`](rapport/rapport.pdf)
+- Diagrammes Mermaid : [`rapport/diagrams/`](rapport/diagrams/)
+- PDF à la racine : [`RAPPORT-NACHIT-TAHA.pdf`](RAPPORT-NACHIT-TAHA.pdf)
 
 ## Auteur
 

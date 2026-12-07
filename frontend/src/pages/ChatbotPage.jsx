@@ -55,7 +55,7 @@ export default function ChatbotPage() {
         <div>
           <h2>Assistant conversationnel</h2>
           <p>
-            Agent IA → outils MCP exposés par <code>beneficiary-service</code> et{' '}
+            Assistant → outils MCP exposés par <code>beneficiary-service</code> et{' '}
             <code>transfer-service</code>.
           </p>
         </div>

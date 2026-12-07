@@ -5,11 +5,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
- * Micro-service d'assistant conversationnel (agent IA).
+ * Micro-service d'assistant conversationnel.
  *
- * <p>L'agent detecte l'intention de l'utilisateur, planifie l'appel des outils MCP
- * exposes par les services metier (beneficiaires et virements), execute ces outils
- * via le protocole MCP puis synthetise une reponse en langage naturel.</p>
+ * <p>L'assistant detecte la demande de l'utilisateur, selectionne l'outil MCP
+ * expose par les services metier (beneficiaires et virements), l'execute via
+ * le protocole MCP puis synthetise une reponse en langage naturel.</p>
  */
 @SpringBootApplication
 @EnableDiscoveryClient

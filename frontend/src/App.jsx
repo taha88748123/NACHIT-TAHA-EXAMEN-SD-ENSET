@@ -6,7 +6,7 @@ import ChatbotPage from './pages/ChatbotPage.jsx';
 const NAV_ITEMS = [
   { to: '/beneficiaries', label: 'Bénéficiaires', icon: '👥' },
   { to: '/transfers', label: 'Virements', icon: '💸' },
-  { to: '/chatbot', label: 'Assistant IA', icon: '🤖' },
+  { to: '/chatbot', label: 'Assistant', icon: '🤖' },
 ];
 
 export default function App() {

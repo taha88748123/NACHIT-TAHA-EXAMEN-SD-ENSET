@@ -14,7 +14,6 @@ help:
 	@echo "  make compose-up   Infrastructure complete (Docker Compose)"
 	@echo "  make compose-down Arret de l'infrastructure"
 	@echo "  make report       Compilation du rapport LaTeX (Tectonic)"
-	@echo "  make diagrams     Rendu des diagrammes Mermaid en PNG"
 	@echo "  make clean        Nettoyage Maven"
 
 build:
@@ -33,10 +32,7 @@ compose-down:
 	docker compose down --remove-orphans
 
 report:
-	cd docs/rapport && $(TECTONIC) -X compile rapport.tex
-
-diagrams:
-	powershell -ExecutionPolicy Bypass -File docs/diagrams/render.ps1
+	cd rapport && $(TECTONIC) -X compile rapport.tex
 
 clean:
 	$(MVN) -B clean

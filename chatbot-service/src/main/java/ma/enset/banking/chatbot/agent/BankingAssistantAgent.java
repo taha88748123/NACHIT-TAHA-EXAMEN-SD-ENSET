@@ -21,19 +21,19 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Agent conversationnel bancaire.
+ * Assistant conversationnel bancaire.
  *
- * <p>Pipeline agentique :</p>
+ * <p>Traitement d'une demande :</p>
  * <ol>
- *   <li>comprehension : normalisation du message et detection d'intention ;</li>
- *   <li>planification : choix des outils MCP (lecture des beneficiaires / virements) ;</li>
- *   <li>action : invocation des outils MCP (JSON-RPC via le transport SSE) ;</li>
- *   <li>synthese : mise en forme de la reponse en francais.</li>
+ *   <li>normalisation du message et detection de l'intention ;</li>
+ *   <li>choix de l'outil MCP (lecture des beneficiaires / virements) ;</li>
+ *   <li>invocation de l'outil MCP (JSON-RPC via le transport SSE) ;</li>
+ *   <li>mise en forme de la reponse en francais.</li>
  * </ol>
  *
- * <p>L'implementation est deterministe (sans cle LLM) afin que le POC soit testable
- * hors ligne ; l'architecture permet de remplacer la detection d'intention par un
- * LLM (ChatClient Spring AI) sans modifier les outils MCP.</p>
+ * <p>L'implementation est deterministe afin que le POC soit testable hors ligne ;
+ * l'architecture permet de remplacer la detection d'intention par un modele de
+ * langage sans modifier les outils MCP.</p>
  */
 @Service
 public class BankingAssistantAgent {

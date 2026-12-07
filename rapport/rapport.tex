@@ -1,0 +1,458 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{lastpage}
+
+\definecolor{ensetblue}{RGB}{31,78,156}
+\definecolor{ensetdark}{RGB}{20,45,95}
+\definecolor{codebg}{RGB}{247,249,252}
+\definecolor{codecomment}{RGB}{90,110,140}
+
+\hypersetup{colorlinks=true,linkcolor=ensetblue,urlcolor=ensetblue,
+  pdftitle={Rapport d'examen - Systemes Distribues Agentiques},
+  pdfauthor={Taha NACHIT}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.03}
+
+\titleformat{\section}{\large\bfseries\color{ensetblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ensetdark}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize\color{ensetblue}ENSET Mohammedia --- Systèmes Distribués Agentiques}
+\fancyhead[R]{\footnotesize\color{ensetblue}NACHIT Taha}
+\fancyfoot[C]{\footnotesize\thepage\ / \pageref{LastPage}}
+\fancyfoot[R]{\footnotesize\color{gray}2026/2027}
+
+\lstdefinestyle{java}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{ensetblue}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{ensetdark},
+  frame=single, rulecolor=\color{codebg},
+  breaklines=true, showstringspaces=false, columns=fullflexible,
+  extendedchars=true, inputencoding=utf8,
+  literate=%
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1
+    {î}{{\^i}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {û}{{\^u}}1 {ç}{{\c c}}1
+    {É}{{\'E}}1 {À}{{\`A}}1 {Ç}{{\c C}}1 {œ}{{\oe}}1 {’}{{'}}1
+}
+\lstset{style=java}
+
+\newcommand{\shot}[3][0.95]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=#1\textwidth]{#2}
+    \caption{#3}
+  \end{figure}}
+
+\begin{document}
+
+% ----------------------------- PAGE DE GARDE -----------------------------
+\begin{titlepage}
+\centering
+\thispagestyle{empty}
+\includegraphics[width=0.32\textwidth]{assets/enset-logo.png}\\[2mm]
+{\footnotesize\bfseries\color{ensetblue} ÉCOLE NORMALE SUPÉRIEURE DE L'ENSEIGNEMENT TECHNIQUE DE MOHAMMEDIA\\
+UNIVERSITÉ HASSAN II DE CASABLANCA}\\[2mm]
+{\normalsize\bfseries\color{ensetblue} Département Mathématiques et Informatique}\\[7mm]
+{\LARGE\bfseries\color{ensetdark} Rapport d'Examen}\\[1mm]
+{\Large\bfseries\color{ensetblue} Systèmes Distribués Agentiques}\\[5mm]
+\begin{tcolorbox}[colback=white,colframe=ensetblue,boxrule=1pt,arc=1mm,width=\textwidth,
+  halign=center,top=7mm,bottom=7mm]
+{\large\bfseries POC bancaire distribué\\[1mm]
+Microservices, CQRS / \mbox{Event Sourcing} et assistant conversationnel MCP}\\[1mm]
+{\small Bénéficiaires \textbullet{} Virements \textbullet{} Assistant \textbullet{} DevOps \textbullet{} Sécurité}
+\end{tcolorbox}
+\vspace{3mm}
+{\large\bfseries Réalisé le 07 / 12 / 2026}\\[7mm]
+\begin{tcolorbox}[colback=white,colframe=ensetblue,boxrule=1pt,arc=1mm,width=\textwidth,top=3mm,bottom=3mm]
+\begin{minipage}[t]{0.48\textwidth}
+{\bfseries\underline{Réalisé par :}}\\[2mm]
+\begin{itemize}[leftmargin=4mm,itemsep=1mm]
+  \item Taha NACHIT \quad (GLSID)
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+{\bfseries\underline{Encadré par :}}\\[2mm]
+\begin{itemize}[leftmargin=4mm,itemsep=1mm]
+  \item Pr. Mohammed YOUSSFI
+\end{itemize}
+\end{minipage}
+\end{tcolorbox}
+\vfill
+{\large\bfseries Année Universitaire : 2026/2027}\\[3mm]
+{\color{ensetblue}\rule{\textwidth}{0.7pt}}\\[1mm]
+{\scriptsize\color{ensetblue}
+ENSET, Avenue Hassan II -- B.P. 159 -- Mohammedia -- Maroc\\
+05 23 32 22 20 / 05 23 32 35 30 -- Fax : 05 23 32 25 46 -- Site Web : www.enset-media.ac.ma\\
+E-Mail : enset-media@enset-media.ac.ma}
+\end{titlepage}
+
+% ----------------------------- INTRODUCTION -----------------------------
+\section{Introduction et objectifs}
+
+L'examen demande un POC d'application bancaire distribuée permettant de gérer des bénéficiaires et
+des virements depuis le Web. Le système repose sur des micro-services Spring Boot et Spring Cloud,
+applique CQRS et l'Event Sourcing avec Axon, et expose la partie lecture des services métier à un
+assistant conversationnel via le protocole MCP. Les appels externes (validation du RIB, solde)
+sont simulés par des méthodes privées, comme prévu par l'énoncé.
+
+Les objectifs techniques sont : séparer écriture et lecture, conserver un historique d'événements
+rejouable, fournir une passerelle unique, découvrir les services via Eureka, centraliser la
+configuration, proposer une interface React, industrialiser le déploiement et décrire la sécurité.
+
+Le dépôt complet est disponible à l'adresse :
+\url{https://github.com/taha88748123/NACHIT-TAHA-EXAMEN-SD-ENSET}.
+
+% ----------------------------- ARCHITECTURE -----------------------------
+\section{Architecture technique et diagramme de classe}
+
+Le système comporte trois services métier (\texttt{beneficiary-service}, \texttt{transfer-service},
+\texttt{chatbot-service}) et trois services techniques (\texttt{gateway-service},
+\texttt{discovery-service}, \texttt{config-service}). Chaque service métier possède sa base de
+lecture et échange avec Axon Server, qui joue le rôle de bus de commandes et de magasin
+d'événements. Le service d'assistant interroge les serveurs MCP des services métier en HTTP+SSE.
+
+\shot[0.92]{diagrams/01-architecture-technique.png}{Architecture technique globale du POC.}
+
+Le diagramme de classes met en évidence la séparation CQRS : commandes et événements sont propres à
+l'écriture, les entités JPA et les outils MCP appartiennent à la lecture.
+
+\shot[0.95]{diagrams/02-diagramme-classe-global.png}{Diagramme de classe global simplifié.}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}llp{8cm}@{}}
+\toprule
+\textbf{Module} & \textbf{Port} & \textbf{Responsabilité} \\
+\midrule
+\texttt{common} & --- & DTO, énumérations, exceptions, validateur RIB \\
+\texttt{discovery-service} & 8761 & annuaire Eureka \\
+\texttt{config-service} & 8888 & configuration centralisée (profil natif) \\
+\texttt{gateway-service} & 8080 & passerelle réactive, routage, CORS, sécurité \\
+\texttt{beneficiary-service} & 8081 & CQRS/ES bénéficiaires, serveur MCP \\
+\texttt{transfer-service} & 8082 & CQRS/ES virements, serveur MCP \\
+\texttt{chatbot-service} & 8083 & assistant conversationnel, client MCP \\
+\texttt{frontend} & 5173/3000 & interface React servie par Vite ou Nginx \\
+\bottomrule
+\end{tabular}
+\caption{Modules Maven et responsabilités.}
+\end{table}
+
+% ----------------------------- BENEFICIAIRES -----------------------------
+\section{Service de gestion des bénéficiaires}
+
+L'agrégat \texttt{BeneficiaryAggregate} porte les invariants : nom et prénom non vides, RIB à
+24 chiffres, clé RIB valide, type de personne obligatoire, et impossibilité de modifier un
+bénéficiaire supprimé. Il applique des événements ; son état est reconstruit par les méthodes
+\texttt{@EventSourcingHandler}.
+
+\begin{lstlisting}[language=Java,caption={Création d'un bénéficiaire (agrégat).}]
+@CommandHandler
+public BeneficiaryAggregate(CreateBeneficiaryCommand command) {
+    validate(command.id(), command.nom(), command.prenom(),
+             command.rib(), command.typePersonne());
+    apply(new BeneficiaryCreatedEvent(command.id(), command.nom().trim(),
+          command.prenom().trim(), command.rib(), command.typePersonne()));
+}
+\end{lstlisting}
+
+La validation du RIB combine le format (24 chiffres), la clé modulo 97 et la réponse d'un service
+bancaire simulé par une méthode privée, conformément au POC. L'unicité du RIB est vérifiée par une
+requête CQRS (\texttt{RibExistsQuery}) avant l'envoi de la commande.
+
+\begin{lstlisting}[language=Java,caption={Validation du RIB et appel bancaire simulé.}]
+public void validate(String rib) {
+    if (!MoroccanRibValidator.isValidFormat(rib)) throw new InvalidRibException("RIB invalide");
+    if (!MoroccanRibValidator.hasValidKey(rib)) throw new InvalidRibException("Cle RIB invalide");
+    if (!callBankRibValidationApi(rib).valid())
+        throw new InvalidRibException("RIB refuse par la banque");
+}
+
+private BankRibValidationResponse callBankRibValidationApi(String rib) {
+    return REJECTED_PREFIXES.contains(rib.substring(0, 3))
+        ? new BankRibValidationResponse(false, "compte bloque")
+        : new BankRibValidationResponse(true, "RIB valide");
+}
+\end{lstlisting}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Méthode} & \textbf{URI} & \textbf{Description} \\
+\midrule
+POST & \texttt{/api/beneficiaries} & créer un bénéficiaire \\
+PUT & \texttt{/api/beneficiaries/\{id\}} & mettre à jour \\
+DELETE & \texttt{/api/beneficiaries/\{id\}} & supprimer \\
+GET & \texttt{/api/beneficiaries?q=...} & lister ou rechercher \\
+GET & \texttt{/api/beneficiaries/\{id\}/history} & relire les événements \\
+\bottomrule
+\end{tabular}
+\caption{API REST du service bénéficiaires.}
+\end{table}
+
+La séquence ci-dessous montre le trajet complet : validation, contrôle d'unicité, commande,
+persistance de l'événement et mise à jour de la projection.
+
+\shot[0.88]{diagrams/03-cqrs-beneficiaire.png}{Séquence CQRS / Event Sourcing d'une création de bénéficiaire.}
+
+Les tests couvrent le validateur RIB, le service de validation, l'agrégat (Axon
+\texttt{AggregateTestFixture}) et l'intégration REST complète avec H2 et Event Store JPA.
+
+\shot[0.78]{screenshots/tests-beneficiary-summary.png}{Rapport Surefire du service bénéficiaires : 16 tests, 0 échec.}
+
+% ----------------------------- VIREMENTS -----------------------------
+\section{Service de gestion des virements}
+
+L'agrégat \texttt{TransferAggregate} vérifie que le montant est strictement supérieur à 100 DH,
+que le bénéficiaire et la date sont renseignés et que le RIB source est bien formé. Le service
+applicatif vérifie ensuite le solde du compte source via une méthode privée simulant le core
+banking (comptes de test : solde 25 000 DH, 50 DH ou compte inexistant).
+
+\begin{lstlisting}[language=Java,caption={Règle de montant et contrôle de transition.}]
+@CommandHandler
+public TransferAggregate(CreateTransferCommand command) {
+    if (command.montant() == null || command.montant().compareTo(MIN_AMOUNT) <= 0)
+        throw new BusinessException("Le montant doit etre strictement superieur a 100 DH");
+    apply(new TransferCreatedEvent(...)); // etat initial PENDING
+}
+
+private void assertTransitionAllowed(TransferStatus target) {
+    if (!status.canTransitionTo(target))
+        throw new InvalidStateTransitionException("Transition interdite : " + status + " -> " + target);
+}
+\end{lstlisting}
+
+\shot[0.62]{diagrams/04-etats-virement.png}{Transitions d'état autorisées.}
+
+Seul un virement \texttt{PENDING} peut changer d'état. Les états \texttt{EXECUTED},
+\texttt{REJECTED} et \texttt{CANCELED} sont terminaux ; toute tentative depuis un état terminal
+renvoie une erreur HTTP 422. Le motif de rejet est obligatoire.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Méthode} & \textbf{URI} & \textbf{Description} \\
+\midrule
+POST & \texttt{/api/transfers} & créer un virement (PENDING) \\
+POST & \texttt{/api/transfers/\{id\}/execute} & exécuter \\
+POST & \texttt{/api/transfers/\{id\}/reject?motif=...} & rejeter avec motif \\
+POST & \texttt{/api/transfers/\{id\}/cancel} & annuler \\
+GET & \texttt{/api/transfers?status=\&beneficiaryId=} & lister et filtrer \\
+GET & \texttt{/api/transfers/\{id\}/history} & relire les événements \\
+\bottomrule
+\end{tabular}
+\caption{API REST du service virements.}
+\end{table}
+
+Les tests couvrent le solde, les montants limites, les transitions valides et interdites, le motif
+de rejet et l'intégration REST (20 tests, 0 échec).
+
+% ----------------------------- ASSISTANT MCP -----------------------------
+\section{Assistant conversationnel et protocole MCP}
+
+MCP standardise l'exposition d'outils à un assistant via JSON-RPC. Chaque service métier expose ses
+lectures sous forme d'outils ; le service d'assistant les découvre au démarrage et les invoque via
+SSE. Aucun accès direct aux bases n'est effectué par l'assistant.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+\textbf{Serveur MCP} & \textbf{Outil} & \textbf{Rôle} \\
+\midrule
+\texttt{beneficiary-service} & \texttt{list\_beneficiaries} & lister ou filtrer les bénéficiaires \\
+\texttt{beneficiary-service} & \texttt{get\_beneficiary} & consulter par identifiant \\
+\texttt{beneficiary-service} & \texttt{count\_beneficiaries} & compter les bénéficiaires \\
+\texttt{beneficiary-service} & \texttt{find\_beneficiary\_by\_rib} & retrouver par RIB \\
+\texttt{transfer-service} & \texttt{list\_transfers} & lister ou filtrer les virements \\
+\texttt{transfer-service} & \texttt{get\_transfer} & consulter par identifiant \\
+\texttt{transfer-service} & \texttt{transfer\_statistics} & compter par état \\
+\texttt{transfer-service} & \texttt{find\_transfers\_by\_beneficiary} & virements d'un bénéficiaire \\
+\bottomrule
+\end{tabular}
+\caption{Outils MCP exposés à l'assistant.}
+\end{table}
+
+L'assistant normalise le message, détecte l'intention, sélectionne l'outil MCP, l'exécute puis met
+en forme la réponse. L'implémentation est déterministe et testable hors ligne ; l'architecture
+permet de remplacer la détection d'intention par un modèle de langage sans modifier les outils.
+
+\begin{lstlisting}[language=Java,caption={Invocation d'un outil MCP par l'assistant.}]
+private String invoke(String toolName, String jsonInput, List<String> used) {
+    ToolCallback callback = findTool(toolName);
+    if (callback == null) return "{\"error\":\"Outil MCP indisponible\"}";
+    used.add(toolName);
+    return unwrapMcpContent(callback.call(jsonInput)); // JSON-RPC via SSE
+}
+\end{lstlisting}
+
+\shot[0.85]{diagrams/06-sequence-chatbot-mcp.png}{Séquence d'appel de l'assistant via MCP.}
+
+% ----------------------------- SERVICES TECHNIQUES -----------------------------
+\section{Services techniques}
+
+\textbf{Eureka.} \texttt{discovery-service} est un serveur autonome sans auto-enregistrement ; les
+micro-services s'y déclarent et la passerelle résout les identifiants logiques
+\texttt{lb://beneficiary-service}, \texttt{lb://transfer-service} et \texttt{lb://chatbot-service}.
+
+\textbf{Configuration.} \texttt{config-service} utilise le backend natif : les fichiers YAML sont
+embarqués dans \texttt{classpath:/config-repo}. Chaque service importe la configuration de façon
+optionnelle, ce qui lui permet de démarrer si le serveur est indisponible.
+
+\textbf{Passerelle.} Spring Cloud Gateway route les requêtes, applique le CORS et, avec le profil
+\texttt{secure}, valide les jetons OAuth2.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Route} & \textbf{URI cible} & \textbf{Prédicat} \\
+\midrule
+\texttt{beneficiary-service} & \texttt{lb://beneficiary-service} & \texttt{/api/beneficiaries/**} \\
+\texttt{transfer-service} & \texttt{lb://transfer-service} & \texttt{/api/transfers/**} \\
+\texttt{chatbot-service} & \texttt{lb://chatbot-service} & \texttt{/api/chat/**} \\
+\bottomrule
+\end{tabular}
+\caption{Routes de la passerelle.}
+\end{table}
+
+\shot[0.72]{screenshots/eureka-dashboard.png}{Tableau de bord Eureka : les services sont enregistrés et disponibles.}
+
+% ----------------------------- FRONTEND -----------------------------
+\section{Interface web React}
+
+L'interface propose trois pages : bénéficiaires, virements et assistant. Elle consomme uniquement
+l'API de la passerelle et affiche les erreurs métier renvoyées par les services.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{screenshots/ui-beneficiaries.png}
+  \caption{Page Bénéficiaires.}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}
+  \includegraphics[width=\textwidth]{screenshots/ui-transfers.png}
+  \caption{Page Virements.}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{screenshots/ui-chatbot.png}
+\caption{Assistant conversationnel : réponse obtenue par appel d'un outil MCP.}
+\end{figure}
+
+% ----------------------------- DEVOPS -----------------------------
+\section{Pipeline DevOps}
+
+Un \texttt{Dockerfile} multi-stage générique compile le module voulu puis produit une image JRE
+minimale ; le frontend possède son propre Dockerfile (build Node puis Nginx).
+\texttt{docker-compose.yml} orchestre Axon Server, PostgreSQL, les services techniques, les
+services métier et le frontend avec des \textit{healthchecks}. GitHub Actions et Jenkins exécutent
+la compilation, les tests et la construction des images ; les manifestes Kubernetes
+(\texttt{infra/k8s}) déploient les services, l'Ingress TLS et les HPA.
+
+\begin{lstlisting}[caption={Construction d'une image de service.}]
+docker build --build-arg MODULE=beneficiary-service -t banking/beneficiary-service:1.0.0 .
+docker compose up -d --build
+\end{lstlisting}
+
+% ----------------------------- SECURITE -----------------------------
+\section{Sécurité de la solution}
+
+La sécurité repose sur OAuth2/OIDC avec Keycloak. Le frontend utilise le flux Authorization Code
+avec PKCE ; la passerelle agit comme Resource Server et valide la signature et les claims du JWT.
+Les autorisations sont exprimées par scopes.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Scope} & \textbf{Accès} & \textbf{Service} \\
+\midrule
+\texttt{beneficiaries:read} / \texttt{write} & lecture / écriture des bénéficiaires & beneficiary-service \\
+\texttt{transfers:read} / \texttt{write} & lecture / transitions des virements & transfer-service \\
+\texttt{chat:use} & utilisation de l'assistant & chatbot-service \\
+\bottomrule
+\end{tabular}
+\caption{Scopes et contrôle d'accès.}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}p{4.4cm}p{9cm}@{}}
+\toprule
+\textbf{Menace} & \textbf{Contre-mesure} \\
+\midrule
+Vol de jeton & TLS, jetons courts, rotation, PKCE \\
+Accès non autorisé & RBAC par scopes, validation à la passerelle \\
+Écoute du trafic interne & mTLS entre services, réseau isolé \\
+Données invalides & Bean Validation, invariants d'agrégat, requêtes paramétrées \\
+Fuite de secrets & Vault ou secrets Kubernetes, images sans secrets \\
+Déni de service & rate limiting, HPA, timeouts, circuit breaker \\
+\bottomrule
+\end{tabular}
+\caption{Matrice menaces / contre-mesures.}
+\end{table}
+
+Le profil \texttt{secure} de la passerelle active la validation JWT et le contrôle par scopes ; le
+realm Keycloak est fourni dans \texttt{infra/keycloak/realm-export.json}.
+
+% ----------------------------- TESTS / CONCLUSION -----------------------------
+\section{Tests et conclusion}
+
+Les tests sont exécutés avec Maven, Java 17 et Spring Boot Test. Les tests d'intégration utilisent
+H2 et l'Event Store JPA, ce qui les rend autonomes.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Module} & \textbf{Tests} & \textbf{Échecs} & \textbf{Statut} \\
+\midrule
+\texttt{beneficiary-service} & 16 & 0 & OK \\
+\texttt{transfer-service} & 20 & 0 & OK \\
+\texttt{chatbot-service} & 10 & 0 & OK \\
+\midrule
+\textbf{Total} & \textbf{46} & \textbf{0} & \textbf{OK} \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des tests automatisés.}
+\end{table}
+
+Le POC démontre la mise en œuvre conjointe de CQRS, de l'Event Sourcing et de MCP dans une
+architecture micro-services. La séparation écriture/lecture, la persistance événementielle et les
+projections assurent traçabilité et reconstruction de l'état. L'assistant illustre l'intégration
+d'outils métier sans couplage direct aux bases.
+
+Perspectives : modèle de langage réel, Axon Server en cluster, observabilité OpenTelemetry,
+tests de charge et durcissement de la sécurité en production.
+
+\end{document}
