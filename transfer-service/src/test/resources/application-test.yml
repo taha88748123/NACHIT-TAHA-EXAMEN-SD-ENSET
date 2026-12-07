@@ -1,0 +1,43 @@
+axon:
+  axonserver:
+    enabled: false
+  serializer:
+    general: jackson
+    messages: jackson
+    events: jackson
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  ai:
+    mcp:
+      server:
+        enabled: false
+        name: transfer-mcp-server
+      client:
+        enabled: false
+  datasource:
+    url: jdbc:h2:mem:transfertest;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  main:
+    allow-bean-definition-overriding: true
+
+logging:
+  level:
+    ma.enset.banking: INFO
+    org.axonframework: WARN
