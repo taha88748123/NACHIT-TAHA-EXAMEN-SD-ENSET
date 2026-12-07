@@ -1,0 +1,25 @@
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  ai:
+    mcp:
+      client:
+        enabled: false
+      server:
+        enabled: false
+  main:
+    allow-bean-definition-overriding: true
+
+logging:
+  level:
+    ma.enset.banking: INFO
+    org.springframework.ai.mcp: WARN
